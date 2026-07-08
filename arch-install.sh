@@ -228,7 +228,7 @@ Section "InputClass"
     Option "Tapping" "on"
     Option "NaturalScrolling" "true"
     Option "DisableWhileTyping" "true"
-    Option "AccelSpeed" "0.3"
+    Option "AccelSpeed" "0.8"
     Option "MiddleEmulation" "on"
 EndSection
 EOF
@@ -259,7 +259,7 @@ echo -e "\n${G}Installing Helium browser${N} ===============\n"
 aur_install helium-browser-bin
 
 echo -e "\n${G}Installing container and database tooling${N} ===============\n"
-pacman_install docker docker-compose podman podman-compose postgresql redis
+pacman_install docker docker-compose podman podman-compose
 
 echo -e "\n${G}Installing fnm (Node via fnm, not distro nodejs)${N} ===============\n"
 FNM_DIR="${HOME}/.local/share/fnm"
@@ -349,13 +349,6 @@ sudo usermod -aG docker "$USER" 2>/dev/null \
 
 systemctl --user enable --now pipewire.service pipewire-pulse.service wireplumber.service 2>/dev/null \
     || echo -e "${Y}PipeWire user services not enabled now; they should start in the next graphical user session.${N}"
-
-if [ ! -s /var/lib/postgres/data/PG_VERSION ]; then
-    sudo -iu postgres initdb -D /var/lib/postgres/data 2>/dev/null \
-        || echo -e "${Y}PostgreSQL initdb skipped or failed; run it manually before starting postgresql.service.${N}"
-fi
-sudo systemctl enable postgresql.service redis.service 2>/dev/null \
-    || echo -e "${Y}PostgreSQL/Redis services not enabled; check package installation.${N}"
 
 if command -v plymouth-set-default-theme &> /dev/null; then
     sudo plymouth-set-default-theme details -R 2>/dev/null || echo -e "${Y}Plymouth theme not set${N}"
