@@ -314,7 +314,7 @@ pacman_install pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber \
 echo -e "\n${G}Installing window managers and desktop utilities${N} ===========\n"
 pacman_install \
     xorg-server xorg-xinit xorg-xset xorg-xsetroot xorg-xrandr arandr \
-    lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings \
+    ly \
     hyprland awesome qtile \
     hypridle hyprlock hyprpolkitagent xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
     awww swaync \
@@ -382,15 +382,14 @@ install_vscodium_extensions
 
 echo -e "
 \n###############################################
-${P}Theming LightDM${N}
+${P}Theming LY${N}
 ###############################################
 "
 
-echo -e "${C}Copying LightDM config files${N}"
-if [ -d "Themeing/lightdm" ]; then
-    sudo cp -a Themeing/lightdm/dracula.png Themeing/lightdm/logo.png /usr/share/backgrounds/ 2>/dev/null || true
-    sudo cp -a Themeing/lightdm/lightdm-gtk-greeter.conf /etc/lightdm/ 2>/dev/null || true
-    sudo cp -a Themeing/lightdm/slick-greeter.conf /etc/lightdm/ 2>/dev/null || true
+echo -e "${C}Copying LY config files${N}"
+if [ -d "Themeing/ly" ]; then
+    sudo cp -a Themeing/ly/config.ini /etc/ly/ 2>/dev/null || true
+    sudo cp -a Themeing/ly/blackhole.dur /etc/ly/ 2>/dev/null || true
 fi
 
 echo -e "
