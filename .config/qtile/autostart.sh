@@ -24,5 +24,6 @@ command -v numlockx >/dev/null && numlockx on
 command -v clipman >/dev/null && clipman &
 command -v clipit >/dev/null && clipit &
 dunst &
-unclutter -root &
+# unclutter-xfixes provides `unclutter` (no classic -root flag)
+command -v unclutter >/dev/null && unclutter --timeout 3 --jitter 5 &
 ~/.scripts/redshift-on &

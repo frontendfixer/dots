@@ -21,7 +21,7 @@ def keybinding():
             [mod, "shift"],
             "Return",
             lazy.spawn(
-                "dmenu_run -nb '#1a1e1e' -sf '#212128' -sb '#f24054' -nf '#00e5ff' -p 'Run: '"
+                "rofi -modi run -show run -config ~/.config/rofi/themes/col_singlerow.rasi"
             ),
         ),
         Key(
