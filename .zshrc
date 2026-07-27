@@ -63,6 +63,9 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH=$BUN_INSTALL/bin:$PATH
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
+# Webstorm
+export PATH="$HOME/.local/share/JetBrains/Toolbox/apps/webstorm/bin:$PATH"
+
 # Custom Terminal Title setting for Zsh (using preexec hook, standard Zsh method)
 # Using Zsh's hooks for window title is more reliable than PROMPT_COMMAND
 function set_terminal_title {

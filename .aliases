@@ -132,6 +132,7 @@ alias fgrep='fgrep --color=auto'
 # Ranger (File Manager)
 alias r='ranger'
 alias rq='ranger ~/.config/qtile/'
+alias rh='ranger ~/.config/hypr/'
 alias rb='ranger ~/.config/bspwm'
 alias ra='ranger ~/.config/awesome'
 alias rc='ranger ~/.config/'

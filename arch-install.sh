@@ -321,9 +321,9 @@ pacman_install \
     qt5-wayland qt6-wayland kvantum kvantum-qt5 cliphist\
     polybar picom dunst rofi wofi waybar wlsunset gammastep \
     htop btop lxappearance \
-    thunar thunar-archive-plugin thunar-volman thunar-media-tags-plugin thunar-vcs-plugin \
+    thunar thumbler thunar-archive-plugin thunar-volman thunar-media-tags-plugin thunar-vcs-plugin \
     ranger mousepad \
-    firefox file-roller eog meld flameshot maim xclip scrot \
+    firefox file-roller eog meld grim slurp maim xclip scrot \
     galculator brightnessctl blueman android-tools android-file-transfer \
     gvfs gvfs-mtp gvfs-gphoto2 gvfs-smb gvfs-afc \
     networkmanager polkit-gnome network-manager-applet nm-connection-editor \

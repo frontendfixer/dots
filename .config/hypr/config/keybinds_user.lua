@@ -46,8 +46,7 @@ hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(s .. "/Wlogout.sh"))
 
 hl.bind(mainMod .. " + space", hl.dsp.window.cycle_next())
 hl.bind(mainMod .. " + SHIFT + space", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + Insert",
-    hl.dsp.exec_cmd("sh -c 'mkdir -p ~/Pictures && flameshot full -p ~/Pictures/$(date +%Y-%m-%d-%T-scr.png)'"))
+hl.bind(mainMod .. " + Insert", hl.dsp.exec_cmd('grim -g "$(slurp)"'))
 
 hl.bind("CTRL + SHIFT + space",
     hl.dsp.exec_cmd("rofi -modi 'run,drun,emoji:~/.scripts/rofiemoji.sh' -show emoji"))

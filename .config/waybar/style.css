@@ -9,7 +9,7 @@
 }
 
 window#waybar {
-  background: alpha(@surface-alt, 0.55);
+  background: alpha(@surface-alt, 0.85);
   color: @foreground;
   border-radius: 0;
 }

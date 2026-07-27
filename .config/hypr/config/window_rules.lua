@@ -27,9 +27,9 @@ wr({
   workspace =
   "3"
 })
-wr({ match = { class = "^(VSCodium|Code|dev.zed.Zed|[Cc]ursor)$" }, workspace = "4" })
-wr({ match = { class = "^(figma-linux|[Gg]imp-2.10|Inkscape|postman)$" }, workspace = "5" })
-wr({ match = { class = "^(vlc|libreoffice|DBeaver)$" }, workspace = "6" })
+wr({ match = { class = "^(VSCodium|Code|dev.zed.Zed|[Cc]ursor|jetbrains-webstorm)$" }, workspace = "4" })
+wr({ match = { class = "^(jetbrains-air|figma-linux|[Gg]imp-2.10|Inkscape|postman)$" }, workspace = "5" })
+wr({ match = { class = "^(vlc|libreoffice|DBeaver|beekeeper-studio)$" }, workspace = "6" })
 wr({ match = { class = "^(VirtualBox Manager)$" }, workspace = "8" })
 wr({ match = { class = "^(meld|Meld)$" }, workspace = "10" })
 

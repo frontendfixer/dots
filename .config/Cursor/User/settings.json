@@ -1,0 +1,199 @@
+{
+  // ────────────────────────────────────────────────────────────
+  // WORKBENCH — theme, icons, layout
+  // ────────────────────────────────────────────────────────────
+  "workbench.colorTheme": "Dracula Theme",
+  "workbench.preferredDarkColorTheme": "Dracula Theme",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.productIconTheme": "fluent-icons",
+  "material-icon-theme.activeIconPack": "react_redux",
+  "material-icon-theme.files.color": "#f1fa8c",
+  "material-icon-theme.folders.color": "#8be9fd",
+  "workbench.startupEditor": "none",
+  "window.menuBarVisibility": "toggle",
+
+  "workbench.editor.closeOnFileDelete": true,
+  "workbench.editor.wrapTabs": true,
+  "workbench.editor.highlightModifiedTabs": true,
+
+  // Custom status bar colors
+  "workbench.colorCustomizations": {
+    "statusBar.background": "#0e1316",
+    "statusBar.foreground": "#f9f9ff",
+    "statusBar.border": "#15181b",
+    "statusBarItem.errorBackground": "#ff5e5e",
+    "statusBarItem.errorForeground": "#212128",
+    "statusBarItem.warningBackground": "#ff5e5e",
+    "statusBarItem.warningForeground": "#212128",
+    "statusBarItem.activeBackground": "#5fff87",
+    "statusBarItem.hoverBackground": "#2c8ad6"
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // EDITOR — font & visual style
+  // ────────────────────────────────────────────────────────────
+  "editor.fontFamily": "'FiraCode Nerd Font','Hack Nerd Font'",
+  "editor.fontWeight": "400",
+  "editor.fontLigatures": true,
+  "editor.lineHeight": 24,
+  "editor.cursorBlinking": "smooth",
+  "editor.renderWhitespace": "none",
+  "editor.minimap.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+  "editor.stickyScroll.enabled": true,
+
+  // ────────────────────────────────────────────────────────────
+  // EDITOR — behavior & editing
+  // ────────────────────────────────────────────────────────────
+  "editor.wordWrap": "on",
+  "editor.tabSize": 2,
+  "editor.foldingStrategy": "indentation",
+  "editor.mouseWheelZoom": true,
+  "editor.quickSuggestionsDelay": 0,
+  "editor.suggest.preview": true,
+  "editor.rename.enablePreview": false,
+  "editor.linkedEditing": true,
+
+  // ────────────────────────────────────────────────────────────
+  // FORMATTING & CODE ACTIONS — oxc as formatter, ESLint for fixes
+  // ────────────────────────────────────────────────────────────
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  // NOTE: "js/ts.updateImportsOnFileMove.enabled" is not a valid key —
+  // JS and TS each have their own setting namespace. Split below.
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+
+  // ────────────────────────────────────────────────────────────
+  // EXPLORER
+  // ────────────────────────────────────────────────────────────
+  "explorer.confirmDelete": true,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.autoReveal": true,
+  "explorer.decorations.badges": false,
+
+  // ────────────────────────────────────────────────────────────
+  // LANGUAGE / FRAMEWORK TOOLING — HTML, CSS, Emmet, Tailwind
+  // ────────────────────────────────────────────────────────────
+  "html.hover.references": false,
+  "html.hover.documentation": false,
+  "css.hover.references": false,
+  "css.hover.documentation": false,
+  "emmet.triggerExpansionOnTab": true,
+  "emmet.showSuggestionsAsSnippets": true,
+  "emmet.preferences": {
+    "css.color.short": true
+  },
+  "tailwindCSS.emmetCompletions": true,
+  "files.associations": {
+    "*.css": "tailwindcss",
+    "*.scss": "scss"
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // PATH INTELLISENSE
+  // ────────────────────────────────────────────────────────────
+  "path-intellisense.autoSlashAfterDirectory": true,
+  "path-intellisense.autoTriggerNextSuggestion": true,
+  "path-intellisense.showHiddenFiles": true,
+  "path-intellisense.extensionOnImport": false,
+  "path-intellisense.mappings": {
+    "/": "${workspaceFolder}"
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // SPELL CHECK — project/personal dictionary
+  // (consider moving project-specific terms like bullmq, workos,
+  // stylexjs into a workspace-level settings.json instead)
+  // ────────────────────────────────────────────────────────────
+  "cSpell.userWords": [
+    "aadhaar",
+    "bootstarp",
+    "bullmq",
+    "clsx",
+    "datatable",
+    "daterangepicker",
+    "firestore",
+    "fontawesome",
+    "fortawesome",
+    "frontendfixer",
+    "hookform",
+    "imageurl",
+    "Lakshmikanta",
+    "lucide",
+    "mysqldump",
+    "NEXTAUTH",
+    "nextui",
+    "oklch",
+    "oxfmt",
+    "oxlint",
+    "Patra",
+    "rediss",
+    "shadcn",
+    "signin",
+    "signup",
+    "stylelint",
+    "stylelintrc",
+    "stylexjs",
+    "Swal",
+    "tailwindcss",
+    "toastify",
+    "usehooks",
+    "WBSCSGS",
+    "workos"
+  ],
+
+  // ────────────────────────────────────────────────────────────
+  // TERMINAL
+  // ────────────────────────────────────────────────────────────
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.fontFamily": "FiraCode Nerd Font",
+  "terminal.integrated.fontSize": 12,
+  "terminal.integrated.fontWeight": "300",
+
+  // ────────────────────────────────────────────────────────────
+  // GIT
+  // ────────────────────────────────────────────────────────────
+  "github.gitProtocol": "ssh",
+  "git.autofetch": true,
+  "git.ignoreRebaseWarning": true,
+  "git.confirmSync": false,
+  "git.suggestSmartCommit": false,
+  "git.openRepositoryInParentFolders": "always",
+  "diffEditor.ignoreTrimWhitespace": false,
+
+  // ────────────────────────────────────────────────────────────
+  // SECURITY & TRUST
+  // ────────────────────────────────────────────────────────────
+  "security.workspace.trust.untrustedFiles": "open",
+
+  // ────────────────────────────────────────────────────────────
+  // PERFORMANCE — exclude build/dependency dirs from search & watcher
+  // ────────────────────────────────────────────────────────────
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/dist": true,
+    "**/build": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.next/**": true
+  },
+
+  // ────────────────────────────────────────────────────────────
+  // MISC EXTENSIONS
+  // ────────────────────────────────────────────────────────────
+  "better-comments.highlightPlainText": true,
+  "color-highlight.matchWords": true,
+
+  // ────────────────────────────────────────────────────────────
+  // DEBUG
+  // ────────────────────────────────────────────────────────────
+  "debug.console.acceptSuggestionOnEnter": "on",
+  "diffEditor.hideUnchangedRegions.enabled": true
+}
