@@ -203,16 +203,6 @@ sudo systemctl enable tlp.service
 sudo systemctl enable tlp-pd.service
 sudo systemctl mask power-profiles-daemon.service 2>/dev/null || true
 sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket 2>/dev/null || true
-if [ -e /sys/class/power_supply/BAT0/charge_control_start_threshold ] \
-    || [ -e /sys/class/power_supply/BAT0/charge_start_threshold ]; then
-    sudo mkdir -p /etc/tlp.d
-    sudo tee /etc/tlp.d/90-thinkpad-battery.conf > /dev/null <<'EOF'
-# Keep the built-in ThinkPad battery away from prolonged 100% charge.
-START_CHARGE_THRESH_BAT0=75
-STOP_CHARGE_THRESH_BAT0=80
-RESTORE_THRESHOLDS_ON_BAT=1
-EOF
-fi
 
 echo -e "\n${G}Installing AMD microcode updates${N} ===============\n"
 pacman_install amd-ucode
@@ -341,7 +331,7 @@ install_python_user_tools
 
 echo -e "\n${G}Enabling services${N} ===========\n"
 sudo systemctl set-default graphical.target
-sudo systemctl enable lightdm bluetooth acpid docker NetworkManager.service
+sudo systemctl enable ly bluetooth acpid docker NetworkManager.service
 sudo systemctl enable podman.socket 2>/dev/null || sudo systemctl enable podman.service
 
 sudo usermod -aG docker "$USER" 2>/dev/null \

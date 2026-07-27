@@ -16,6 +16,10 @@ require_repo_root() {
         || die "Run from the dots repo root (fedora-install.sh and .config must exist)."
 }
 
+require_not_root() {
+    [ "$EUID" -ne 0 ] || die "Run as your regular user, not with sudo."
+}
+
 require_sudo() {
     sudo -v || die "sudo is required."
 }
@@ -74,9 +78,8 @@ clean_requirements_on_remove=True
 best=True
 skip_if_unavailable=True
 
-# Speed optimizations
+# Speed optimizations (DNF5)
 max_parallel_downloads=10
-deltarpm=0
 fastestmirror=True
 metadata_expire=1d
 defaultyes=True
@@ -116,6 +119,7 @@ install_vscodium_extensions() {
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$SCRIPT_DIR"
 require_repo_root
+require_not_root
 require_sudo
 require_network
 
@@ -147,11 +151,16 @@ echo -e "\n${G}Installing required groups${N} ===============\n"
 sudo dnf group install -y c-development development-tools
 
 echo -e "\n${G}Installing multimedia codecs${N} ===============\n"
-sudo dnf install -y gstreamer1-plugins-{bad-free,bad-free-extras,good,ugly} gstreamer1-plugin-openh264 gstreamer1-libav --exclude=gstreamer1-plugins-bad-free-devel
-sudo dnf install -y lame\* --exclude=lame-devel
-sudo dnf install -y ffmpeg --allowerasing
-sudo dnf group upgrade -y multimedia --exclude=PackageKit-gstreamer-plugin
+# RPM Fusion recommended flow for Fedora 37+:
+# https://rpmfusion.org/Howto/Multimedia
+sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing \
+    || sudo dnf install -y ffmpeg --allowerasing
+sudo dnf install -y @multimedia --setopt=install_weak_deps=False --exclude=PackageKit-gstreamer-plugin
 sudo dnf group install -y sound-and-video
+# AMD VA-API codecs (RPM Fusion freeworld); swap if stock mesa-va-drivers is present
+sudo dnf swap -y mesa-va-drivers mesa-va-drivers-freeworld --allowerasing 2>/dev/null \
+    || sudo dnf install -y mesa-va-drivers-freeworld 2>/dev/null \
+    || echo -e "${Y}mesa-va-drivers-freeworld not available yet; skipping${N}"
 
 echo -e "
 ################################################
@@ -163,9 +172,8 @@ echo -e "\n${G}Installing ThinkPad AMD tools and power management${N} ==========
 sudo dnf remove -y tuned tuned-ppd power-profiles-daemon 2>/dev/null || true
 sudo dnf install -y --allowerasing tlp tlp-pd tlp-rdw
 dnf_install powertop acpi acpid kernel-devel libinput libinput-utils \
-	xorg-x11-drv-libinput mesa-dri-drivers mesa-vulkan-drivers vulkan-tools \
-	xorg-x11-drv-amdgpu mesa-vulkan-drivers mesa-vulkan-drivers.i686 \
-	libva-utils mesa-va-drivers
+	xorg-x11-drv-libinput mesa-dri-drivers mesa-vulkan-drivers \
+	vulkan-tools xorg-x11-drv-amdgpu libva-utils
 
 
 echo -e "\n${G}Installing laptop utilities${N} ===============\n"
@@ -173,20 +181,25 @@ dnf_install bluez bluez-tools blueman fwupd fprintd fprintd-pam
 dnf_install_optional bluetui
 
 echo -e "\n${G}Configuring TLP for better battery life${N} ===============\n"
-sudo systemctl enable tlp.service
-sudo systemctl enable tlp-pd.service
+# Fedora 44+: tlp packages conflict with tuned/power-profiles-daemon and remove them.
+sudo systemctl enable --now tlp.service
+sudo systemctl enable --now tlp-pd.service
 sudo systemctl mask power-profiles-daemon.service 2>/dev/null || true
 sudo systemctl mask systemd-rfkill.service systemd-rfkill.socket 2>/dev/null || true
-if [ -e /sys/class/power_supply/BAT0/charge_control_start_threshold ] \
-    || [ -e /sys/class/power_supply/BAT0/charge_start_threshold ]; then
-    sudo mkdir -p /etc/tlp.d
-    sudo tee /etc/tlp.d/90-thinkpad-battery.conf > /dev/null <<'EOF'
-# Keep the built-in ThinkPad battery away from prolonged 100% charge.
-START_CHARGE_THRESH_BAT0=75
-STOP_CHARGE_THRESH_BAT0=80
-RESTORE_THRESHOLDS_ON_BAT=1
+
+echo -e "\n${G}Writing AMD GPU TLP drop-in${N} ===============\n"
+sudo mkdir -p /etc/tlp.d
+sudo tee /etc/tlp.d/10-amd-thinkpad.conf > /dev/null <<'EOF'
+# ThinkPad Ryzen / AMDGPU — keep TLP defaults elsewhere.
+# auto on AC; prefer low clocks on battery (revert to auto if UI feels sluggish).
+RADEON_DPM_PERF_LEVEL_ON_AC=auto
+RADEON_DPM_PERF_LEVEL_ON_BAT=low
+
+# Adaptive Backlight Modulation (Vega+ / amdgpu, kernel 6.9+).
+# 0=off … 4=max savings (may shift color slightly).
+AMDGPU_ABM_LEVEL_ON_AC=0
+AMDGPU_ABM_LEVEL_ON_BAT=1
 EOF
-fi
 
 echo -e "\n${G}Installing AMD microcode updates${N} ===============\n"
 dnf_install amd-ucode-firmware
@@ -201,7 +214,7 @@ Section "InputClass"
     Driver "libinput"
     Option "Tapping" "on"
     Option "NaturalScrolling" "true"
-    Option "AccelSpeed" "0.3"
+    Option "AccelSpeed" "0.8"
     Option "DisableWhileTyping" "true"
 EndSection
 EOF
@@ -226,16 +239,10 @@ echo -e "\n${G}Installing native build dependencies${N} ===============\n"
 dnf_install gcc gcc-c++ make openssl-devel pkgconf-pkg-config python3-devel python3-pip
 
 echo -e "\n${G}Installing optional web-dev tools${N} ===============\n"
-dnf_install_optional git-lfs gh jq tmux
+dnf_install_optional git-lfs gh jq
 
-# Add container/database tooling:
-dnf_install dnf-plugins-core
-sudo dnf config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo 2>/dev/null \
-    || sudo dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo 2>/dev/null \
-    || echo -e "${Y}Docker CE repo setup failed; trying Fedora container packages only.${N}"
-sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin 2>/dev/null \
-    || echo -e "${Y}Docker CE packages unavailable; continuing with Podman.${N}"
-dnf_install podman podman-compose postgresql-server redis
+# Container/database tooling
+dnf_install podman podman-compose
 
 echo -e "\n${G}Installing fnm (Node via fnm, not distro nodejs)${N} ===============\n"
 FNM_DIR="${HOME}/.local/share/fnm"
@@ -284,35 +291,32 @@ ${P}Installing Window Managers & Desktop Environment${N}
 "
 
 echo -e "${G}Enabling COPR repositories${N} ===========\n"
-enable_copr_optional alternateved/eza
 enable_copr_optional imput/helium
 enable_copr_optional sdegler/hyprland
 
-echo -e "\n${G}Installing XFCE Desktop Environment${N} ===========\n"
-sudo dnf install -y @xfce-desktop-environment
-sudo dnf install -y xfce4-pulseaudio-plugin xfce4-whiskermenu-plugin \
-    xfce4-weather-plugin xfce4-screenshooter xfce4-taskmanager \
-    xfce4-clipman-plugin xfce4-systemload-plugin xfce4-cpugraph-plugin \
-    xfce4-netload-plugin xfce4-sensors-plugin xfce4-battery-plugin \
-    xfce4-power-manager xfce4-notifyd
+echo -e "\n${G}Installing X11 base (required for Qtile + LY)${N} ===========\n"
+# Qtile config is X11 (picom/feh/xscreensaver/Systray). LY needs Xorg for xsessions.
+dnf_install xorg-x11-server-Xorg xorg-x11-xinit xorg-x11-drivers xorg-x11-xauth dbus-x11 \
+    xorg-x11-server-Xwayland
 
 echo -e "\n${G}Installing required packages${N} ===========\n"
 dnf_install btop htop lxappearance picom rofi dunst \
-    eza ranger \
-    thunar thunar-archive-plugin thunar-volman thunar-media-tags-plugin thunar-vcs-plugin \
-    mousepad vim-enhanced \
-    lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings \
-    dmenu xdg-user-dirs python3-pip python3-devel \
+    eza ranger mousepad \
+    thunar tumbler thunar-archive-plugin thunar-volman thunar-media-tags-plugin thunar-vcs-plugin \
+    ly \
+    qtile qtile-extras \
+    waybar \
+    xdg-user-dirs xdg-desktop-portal-gtk \
     firefox file-roller papirus-icon-theme eog meld \
     pipewire pipewire-pulseaudio pipewire-alsa pipewire-jack-audio-connection-kit pipewire-utils wireplumber \
     pavucontrol pulseaudio-utils alsa-utils pamixer libnotify \
-    flameshot maim xclip \
+    grim slurp flameshot maim xclip scrot \
+    qt5-qtwayland qt6-qtwayland kvantum kvantum-qt5 cliphist \
     galculator \
     brightnessctl light \
-    blueman bluez-tools \
     android-tools android-file-transfer \
     gvfs gvfs-mtp gvfs-gphoto2 gvfs-smb gvfs-archive \
-    mate-polkit \
+    mate-polkit gnome-keyring numlockx \
     NetworkManager network-manager-applet nm-connection-editor \
     xset xsetroot \
     zsh-autosuggestions zsh-syntax-highlighting \
@@ -320,11 +324,10 @@ dnf_install btop htop lxappearance picom rofi dunst \
     plymouth plymouth-plugin-script \
     redshift \
     polybar \
-    yad zenity \
     transmission-gtk \
     xscreensaver \
-    unclutter \
-    feh nitrogen \
+    unclutter-xfixes \
+    feh \
     arandr \
     volumeicon
 
@@ -334,32 +337,23 @@ if ! command -v helium-browser >/dev/null 2>&1 && command -v helium >/dev/null 2
     sudo ln -sf "$(command -v helium)" /usr/local/bin/helium-browser
 fi
 
-echo -e "\n${G}Installing Hyprland and optional WM packages${N} ===========\n"
+echo -e "\n${G}Installing Hyprland stack (optional COPR packages)${N} ===========\n"
 dnf_install_optional hyprland hypridle hyprlock hyprpolkitagent xdg-desktop-portal-hyprland \
-    xdg-desktop-portal-gtk waybar wofi cliphist swaync wlogout pyprland qtile qtile-extras \
-    polybar gammastep wlsunset
+    swaync wlogout pyprland gammastep wlsunset
 
 dnf_install_optional awww zscroll autotiling
 
 echo -e "\n${G}Installing Python packages${N} ===========\n"
 install_python_user_tools
 
-echo -e "\n${G}Enabling services${N} ===========\n"
+echo -e "\n${G}Enabling services (LY display manager)${N} ===========\n"
 sudo systemctl set-default graphical.target
-sudo systemctl enable lightdm bluetooth acpid NetworkManager.service
-sudo systemctl enable docker.service 2>/dev/null \
-    || echo -e "${Y}docker.service not enabled; Docker CE may not be installed.${N}"
+sudo systemctl enable ly.service
+sudo systemctl enable bluetooth acpid NetworkManager.service
 sudo systemctl enable podman.socket 2>/dev/null || true
 
 systemctl --user enable --now pipewire.service pipewire-pulse.service wireplumber.service 2>/dev/null \
     || echo -e "${Y}PipeWire user services not enabled now; they should start in the next graphical user session.${N}"
-
-if [ ! -s /var/lib/pgsql/data/PG_VERSION ]; then
-    sudo postgresql-setup --initdb 2>/dev/null \
-        || echo -e "${Y}PostgreSQL initdb skipped or failed; run 'sudo postgresql-setup --initdb' before starting postgresql.service.${N}"
-fi
-sudo systemctl enable postgresql.service redis.service 2>/dev/null \
-    || echo -e "${Y}PostgreSQL/Redis services not enabled; check package installation.${N}"
 
 # Plymouth theme (updated command)
 if command -v plymouth-set-default-theme &> /dev/null; then
@@ -405,19 +399,6 @@ else
 fi
 dnf_install_optional codium
 install_vscodium_extensions
-
-echo -e "
-\n###############################################
-${P}Theming LightDM${N}
-###############################################
-"
-
-echo -e "${C}Copying LightDM config files${N}"
-if [ -d "Themeing/lightdm" ]; then
-    sudo cp -a Themeing/lightdm/dracula.png Themeing/lightdm/logo.png /usr/share/backgrounds/ 2>/dev/null || true
-    sudo cp -a Themeing/lightdm/lightdm-gtk-greeter.conf /etc/lightdm/ 2>/dev/null || true
-    sudo cp -a Themeing/lightdm/slick-greeter.conf /etc/lightdm/ 2>/dev/null || true
-fi
 
 echo -e "
 \n###############################################
@@ -500,13 +481,21 @@ fi
 echo -e "${C}Skipping unsafe AMDGPU ppfeaturemask override${N}"
 echo -e "${Y}Use the kernel default unless you explicitly need AMDGPU overdrive controls.${N}"
 
-echo -e "${C}Creating laptop optimization script${N}"
+echo -e "${C}Creating optional laptop helper script${N}"
 mkdir -p "$HOME/.scripts"
 cat > "$HOME/.scripts/laptop-optimize.sh" <<'EOF'
 #!/bin/bash
-# Optimize laptop for battery life
-sudo powertop --auto-tune
-echo "Laptop optimized for battery life"
+# Soft helper only — TLP already manages most power settings.
+# Do not run powertop --auto-tune while TLP is active; they conflict.
+set -euo pipefail
+
+echo "TLP status (battery / AMD GPU excerpts):"
+sudo tlp-stat -b 2>/dev/null | sed -n '1,40p' || true
+echo
+sudo tlp-stat -g 2>/dev/null | sed -n '1,40p' || true
+echo
+echo "For interactive analysis only: sudo powertop"
+echo "Avoid: sudo powertop --auto-tune (conflicts with TLP)"
 EOF
 chmod +x "$HOME/.scripts/laptop-optimize.sh"
 
@@ -519,9 +508,10 @@ ${N}########### Installation Complete ############
 ${G}###############################################
 
 ${Y}Installed Desktop Environments & WMs:${N}
-✓ XFCE Desktop Environment (full DE)
+✓ Qtile (X11) + built-in bar — select in LY
+✓ Waybar installed (used by Hyprland config, not Qtile)
 ✓ Hyprland stack (when COPR packages are available)
-✓ Qtile Window Manager (when Fedora package is available)
+✓ LY display manager (other DMs disabled when present)
 
 ${Y}Apps:${N}
 ✓ Kitty terminal
@@ -529,14 +519,13 @@ ${Y}Apps:${N}
 ✓ VSCodium (codium)
 
 ${Y}ThinkPad E14 AMD Optimizations Applied:${N}
-✓ TLP power management
+✓ TLP power management (AMD GPU drop-in)
 ✓ AMD GPU drivers (AMDGPU)
 ✓ AMD microcode updates
-✓ Vulkan support for AMD
+✓ Vulkan support for AMD (64-bit)
 ✓ Touchpad gestures enabled
 ✓ Natural scrolling enabled
 ✓ Fingerprint reader support
-✓ ThinkPad charge thresholds configured when supported
 ✓ Better battery life tweaks (where hardware paths exist)
 
 ${Y}Node / fnm:${N}
@@ -544,11 +533,12 @@ ${Y}Node / fnm:${N}
 ✓ corepack enabled (when Node is on PATH)
 
 ${Y}Tips:${N}
-• At login screen, select your preferred WM/DE from the session menu
-• XFCE: Full desktop with panel and apps
-• Hyprland: waybar, swaync, pyprland, hypridle should autostart from config when installed
+• At LY login, choose **Qtile** (X11) or **Hyprland** (Wayland) from the session list
+• Qtile uses its own bar (screens.py); Waybar starts only under Hyprland
+• Hyprland: waybar, swaync, pyprland, hypridle autostart from config when installed
 • Run 'sudo tlp-stat' to check TLP status
-• Run 'sudo powertop' for power consumption analysis
+• Run '~/.scripts/laptop-optimize.sh' for a TLP/GPU status summary
+• Use 'sudo powertop' for analysis only — avoid --auto-tune with TLP
 • Use 'glxinfo | grep AMD' to verify GPU driver
 • Check AMD GPU: 'lspci -k | grep -A 3 VGA'
 • Use 'xinput list' to verify touchpad settings
