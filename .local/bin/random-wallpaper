@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+wall=$(find /usr/share/backgrounds/fantasy -type f \
+    \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \) \
+    | shuf -n1)
+
+[ -n "$wall" ] || exit 1
+
+swww img "$wall" \
+    --transition-type random \
+    --transition-duration 1 \
+    --transition-fps 60
