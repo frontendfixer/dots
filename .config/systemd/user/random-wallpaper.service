@@ -1,0 +1,11 @@
+[Unit]
+Description=Set Random Wallpaper
+After=swww.service
+Requires=swww.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/random-wallpaper
+
+[Install]
+WantedBy=graphical-session.target
