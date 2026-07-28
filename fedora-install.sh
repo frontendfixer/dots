@@ -306,7 +306,7 @@ dnf_install btop htop lxappearance picom rofi dunst \
     ly \
     qtile qtile-extras \
     waybar \
-    xdg-user-dirs xdg-desktop-portal-gtk \
+    xdg-user-dirs xdg-desktop-portal xdg-desktop-portal-gtk \
     firefox file-roller papirus-icon-theme eog meld \
     pipewire pipewire-pulseaudio pipewire-alsa pipewire-jack-audio-connection-kit pipewire-utils wireplumber \
     pavucontrol pulseaudio-utils alsa-utils pamixer libnotify \
@@ -338,22 +338,27 @@ if ! command -v helium-browser >/dev/null 2>&1 && command -v helium >/dev/null 2
 fi
 
 echo -e "\n${G}Installing Hyprland stack (optional COPR packages)${N} ===========\n"
-dnf_install_optional hyprland hypridle hyprlock hyprpolkitagent xdg-desktop-portal-hyprland \
-    swaync wlogout pyprland gammastep wlsunset
-
-dnf_install_optional awww zscroll autotiling
+dnf_install_optional \
+    hyprland \
+    uwsm \
+    hypridle \
+    hyprsunset \
+    hyprlock \
+    hyprpolkitagent \
+    xdg-desktop-portal-hyprland \
+    swaync \
+    wlogout \
+    pyprland \
+    swww
 
 echo -e "\n${G}Installing Python packages${N} ===========\n"
 install_python_user_tools
 
 echo -e "\n${G}Enabling services (LY display manager)${N} ===========\n"
 sudo systemctl set-default graphical.target
-sudo systemctl enable ly.service
+sudo systemctl enable ly@tty2.service
 sudo systemctl enable bluetooth acpid NetworkManager.service
 sudo systemctl enable podman.socket 2>/dev/null || true
-
-systemctl --user enable --now pipewire.service pipewire-pulse.service wireplumber.service 2>/dev/null \
-    || echo -e "${Y}PipeWire user services not enabled now; they should start in the next graphical user session.${N}"
 
 # Plymouth theme (updated command)
 if command -v plymouth-set-default-theme &> /dev/null; then
@@ -376,11 +381,44 @@ copy_into_home .scripts "$HOME/.scripts"
 copy_into_home .config "$HOME/.config"
 copy_into_home .local "$HOME/.local"
 
+
+# Enable all required Systemd demon for Hyprland
+systemctl --user daemon-reexec
+systemctl --user daemon-reload
+
+for svc in \
+    waybar \
+    swaync \
+    swww \
+    hypridle \
+    pypr \
+    cliphist-text \
+    cliphist-image
+do
+    if systemctl --user list-unit-files | grep -q "^${svc}\.service"; then
+        systemctl --user enable --now "$svc.service" 2>/dev/null || true
+    fi
+done
+systemctl --user enable hyprpolkitagent.service 2>/dev/null || true
+systemctl --user enable hyprsunset.service 2>/dev/null || true
+
+## UWSM desktop entry
+if command -v uwsm >/dev/null; then
+    sudo sed -i \
+        's#^Exec=.*#Exec=uwsm start hyprland#' \
+        /usr/share/wayland-sessions/hyprland.desktop
+fi
+
 echo -e "${C}Copying mousepad theme...${N}"
 mkdir -p "$HOME/.local/share/gtksourceview-4/styles"
 if [ -f "Themeing/mousepad/dracula.xml" ]; then
     cp -a Themeing/mousepad/dracula*.xml "$HOME/.local/share/gtksourceview-4/styles/" 2>/dev/null || true
 fi
+
+### enabling PipeWire
+systemctl --user enable --now pipewire.service pipewire-pulse.service wireplumber.service 2>/dev/null \
+    || echo -e "${Y}PipeWire user services not enabled now; they should start in the next graphical user session.${N}"
+
 
 rm -rf catch 2>/dev/null || true
 
@@ -535,7 +573,11 @@ ${Y}Node / fnm:${N}
 ${Y}Tips:${N}
 • At LY login, choose **Qtile** (X11) or **Hyprland** (Wayland) from the session list
 • Qtile uses its own bar (screens.py); Waybar starts only under Hyprland
-• Hyprland: waybar, swaync, pyprland, hypridle autostart from config when installed
+• Hyprland services are managed by systemd (UWSM).
+• Use:
+    systemctl --user status waybar
+    systemctl --user status swaync
+    systemctl --user status swww
 • Run 'sudo tlp-stat' to check TLP status
 • Run '~/.scripts/laptop-optimize.sh' for a TLP/GPU status summary
 • Use 'sudo powertop' for analysis only — avoid --auto-tune with TLP
