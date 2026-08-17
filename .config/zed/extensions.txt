@@ -1,0 +1,14 @@
+codebook
+color-highlight
+comment
+dockerfile
+git-firefly
+html
+material-icon-theme
+oxc
+sql
+toml
+tailwindcss
+prisma
+yaml
+markdownlint

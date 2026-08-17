@@ -1,0 +1,70 @@
+[
+  {
+    "bindings": {
+      "ctrl-t": "project_symbols::Toggle",
+      "ctrl-shift-e": "project_panel::ToggleFocus",
+      "ctrl-shift-b": "outline_panel::ToggleFocus",
+      "ctrl-shift-p": "command_palette::Toggle"
+    }
+  },
+  {
+    "context": "Editor && (extension == ts || extension == tsx || extension == js || extension == jsx || extension == mjs || extension == cjs)",
+    "bindings": {
+      "f12": "editor::GoToDefinition",
+      "ctrl-f12": "editor::GoToImplementation",
+      "alt-shift-f12": "editor::FindAllReferences",
+      "ctrl-shift-f12": "editor::GoToTypeDefinition",
+      "f2": "editor::Rename",
+      "ctrl-.": "editor::ToggleCodeActions",
+      "ctrl-k ctrl-i": "editor::Hover",
+      "ctrl-shift-space": "editor::ShowSignatureHelp",
+      "ctrl-alt-o": "editor::OrganizeImports",
+      "ctrl-alt-r": "editor::RestartLanguageServer"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "f8": "editor::GoToDiagnostic",
+      "shift-f8": "editor::GoToPreviousDiagnostic",
+      "ctrl-shift-m": "editor::ToggleDiagnostics"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-shift-f": "workspace::NewSearch",
+      "ctrl-f": "buffer_search::Deploy",
+      "ctrl-h": "buffer_search::DeployReplace"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-d": "editor::SelectNext",
+      "ctrl-shift-l": "editor::SelectAllMatches",
+      "alt-up": "editor::MoveLineUp",
+      "alt-down": "editor::MoveLineDown",
+      "shift-alt-up": "editor::DuplicateLineUp",
+      "shift-alt-down": "editor::DuplicateLineDown",
+      "ctrl-shift-i": "editor::Format"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-backtick": "terminal_panel::ToggleFocus",
+      "ctrl-shift-backtick": "workspace::NewTerminal"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-shift-g": "git_panel::ToggleFocus",
+      "ctrl-alt-g": "git::Diff",
+      "ctrl-alt-b": "git::Branch"
+    }
+  },
+  {
+    "bindings": {
+      "ctrl-alt-enter": "agent::ToggleFocus"
+    }
+  }
+]

@@ -47,6 +47,24 @@ enable_copr_optional() {
         || echo -e "${Y}$repo COPR not available, skipping${N}"
 }
 
+enable_terra() {
+    echo -e "\n${G}Enabling Terra repository${N} ===============\n"
+
+    # Terra is the community RPM repository Zed documents for Fedora.
+    # Keep this idempotent: do not add/reinstall the repository when it
+    # is already enabled.
+    if sudo dnf repolist --enabled 2>/dev/null | awk '{print $1}' | grep -qx "terra"; then
+        echo -e "${Y}Terra repository already enabled, skipping${N}"
+        return 0
+    fi
+
+    sudo dnf install -y --nogpgcheck \
+        --repofrompath "terra,https://repos.fyralabs.com/terra\$releasever" \
+        terra-release
+
+    sudo dnf makecache --refresh
+}
+
 install_python_user_tools() {
     local venv="$HOME/.local/share/dots-python-tools"
     local bin_dir="$HOME/.local/bin"
@@ -144,6 +162,9 @@ append_dnf_conf_if_missing
 echo -e "\n${G}Installing RPM Fusion free and non-free${N} ===============\n"
 dnf_install https://download1.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
 dnf_install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
+enable_terra
+
 sudo dnf group upgrade -y core
 sudo dnf update -y
 
@@ -424,6 +445,19 @@ rm -rf catch 2>/dev/null || true
 
 echo -e "
 \n###############################################
+${P}Zed${N}
+###############################################
+"
+
+echo -e "\n${G}Installing Zed from Terra${N} ===============\n"
+if dnf repoquery --available --repo=terra zed >/dev/null 2>&1; then
+    dnf_install zed
+else
+    echo -e "${Y}Zed is not currently available from the enabled Terra repository; skipping Zed.${N}"
+fi
+
+echo -e "
+\n###############################################
 ${P}VSCodium${N}
 ###############################################
 "
@@ -554,6 +588,7 @@ ${Y}Installed Desktop Environments & WMs:${N}
 ${Y}Apps:${N}
 ✓ Kitty terminal
 ✓ Helium browser (via official COPR when available)
+✓ Zed (DNF/Terra)
 ✓ VSCodium (codium)
 
 ${Y}ThinkPad E14 AMD Optimizations Applied:${N}
