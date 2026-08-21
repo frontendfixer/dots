@@ -18,8 +18,6 @@ if [ -f "$MARKER" ]; then
     exit 0
 fi
 
-sleep 1
-
 gsettings set org.gnome.desktop.interface color-scheme "$color_scheme" >/dev/null 2>&1 || true
 gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" >/dev/null 2>&1 || true
 gsettings set org.gnome.desktop.interface icon-theme "$icon_theme" >/dev/null 2>&1 || true
@@ -27,7 +25,7 @@ gsettings set org.gnome.desktop.interface cursor-theme "$cursor_theme" >/dev/nul
 gsettings set org.gnome.desktop.interface cursor-size 24 >/dev/null 2>&1 || true
 
 if command -v kvantummanager >/dev/null; then
-    kvantummanager --set "$kvantum_theme" >/dev/null 2>&1 &
+    kvantummanager --set "$kvantum_theme" >/dev/null 2>&1 || true
 fi
 
 touch "$MARKER"

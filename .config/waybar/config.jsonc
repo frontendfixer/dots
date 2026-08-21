@@ -1,8 +1,13 @@
 {
   // ── Layout ──────────────────────────────────────────────────
   "layer": "top",
-  "modules-left": ["hyprland/workspaces", "group/media"],
-  "modules-center": ["clock"],
+  "modules-left": [
+    "hyprland/workspaces",
+    "group/media"
+  ],
+  "modules-center": [
+    "clock"
+  ],
   "modules-right": [
     "hyprland/submap",
     "custom/network-speed",
@@ -15,7 +20,6 @@
     "tray",
     "custom/swaync",
   ],
-
   // ── Clock ───────────────────────────────────────────────────
   "clock": {
     "format": "󰥔 {:%a, %d. %b %I:%M %p}",
@@ -25,9 +29,8 @@
         "today": "<span color='#75f1fa'><b>{}</b></span>",
       },
     },
-    "on-click": "exec helium-browser --app=https://calendar.google.com",
+    "on-click": "uwsm app -- helium-browser --app=https://calendar.google.com",
   },
-
   // ── System ──────────────────────────────────────────────────
   "custom/network-speed": {
     "exec": "~/.config/waybar/custom_modules/network/network-speed.sh",
@@ -43,50 +46,82 @@
     "tooltip-format": "{controller_alias}\t{controller_address}",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-    "on-click": "exec kitty --title bluetui -e bluetui",
+    "on-click": "uwsm app -- kitty --title bluetui -e bluetui",
   },
   "cpu": {
     "interval": 10,
     "format": " {}%",
     "max-length": 10,
-    "on-click": "exec kitty --title btop -e btop",
+    "on-click": "uwsm app -- kitty --title btop -e btop",
   },
   "memory": {
     "interval": 30,
     "format": " {percentage}%",
     "tooltip-format": "{used:0.1f}G/{total:0.1f}G used",
-    "on-click": "exec kitty --title htop -e htop",
+    "on-click": "uwsm app -- kitty --title htop -e htop",
   },
   "battery": {
     "interval": 60,
     "format": "{icon} {capacity}%",
     "format-icons": {
-      "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-      "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+      "default": [
+        "󰂎",
+        "󰁺",
+        "󰁻",
+        "󰁼",
+        "󰁽",
+        "󰁾",
+        "󰁿",
+        "󰂀",
+        "󰂁",
+        "󰂂",
+        "󰁹"
+      ],
+      "charging": [
+        "󰢟",
+        "󰢜",
+        "󰂆",
+        "󰂇",
+        "󰂈",
+        "󰢝",
+        "󰂉",
+        "󰢞",
+        "󰂊",
+        "󰂋",
+        "󰂅"
+      ],
     },
   },
   "tray": {
     "icon-size": 18,
     "spacing": 8,
   },
-
   // ── Hardware ────────────────────────────────────────────────
   "backlight": {
     "format": "{icon} {percent}%",
-    "format-icons": ["󰃝", "󰃞", "󰃟", "󰃠"],
+    "format-icons": [
+      "󰃝",
+      "󰃞",
+      "󰃟",
+      "󰃠"
+    ],
     "scroll-step": 5,
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",
     "format-muted": "",
     "format-icons": {
-      "default": ["", ""],
+      "default": [
+        "",
+        ""
+      ],
     },
     "scroll-step": 1,
-    "ignored-sinks": ["Easy Effects Sink"],
-    "on-click": "pavucontrol",
+    "ignored-sinks": [
+      "Easy Effects Sink"
+    ],
+    "on-click": "uwsm app -- pavucontrol",
   },
-
   // ── Media ───────────────────────────────────────────────────
   "group/media": {
     "orientation": "horizontal",
@@ -114,7 +149,6 @@
     "interval": 1,
     "tooltip": false,
   },
-
   // ── Notifications ───────────────────────────────────────────
   "custom/swaync": {
     "tooltip": true,
@@ -137,7 +171,6 @@
     "on-click-right": "swaync-client -d -sw",
     "escape": true,
   },
-
   // ══ Future improvements ═════════════════════════════════════
   // Uncomment module names in the layout section above, then
   // uncomment the matching blocks below and style.css entries.

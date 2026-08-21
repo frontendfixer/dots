@@ -9,7 +9,7 @@
 }
 
 window#waybar {
-  background: alpha(@surface-alt, 0.85);
+  background: alpha(@surface-alt, 0.92);
   color: @foreground;
   border-radius: 0;
 }
@@ -233,11 +233,11 @@ window#waybar {
   border-color: alpha(@foreground, 0.35);
 }
 
-#tray > .passive {
+#tray>.passive {
   -gtk-icon-effect: dim;
 }
 
-#tray > .needs-attention {
+#tray>.needs-attention {
   -gtk-icon-effect: highlight;
 }
 

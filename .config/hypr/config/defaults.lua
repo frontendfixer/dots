@@ -2,7 +2,7 @@
 
 TERMINAL     = "kitty"
 FILE_MANAGER = "thunar"
-BROWSER      = "helium-browser"
-ALT_BROWSER  = "firefox"
+BROWSER      = "firefox"
+ALT_BROWSER  = "helium-browser"
 CODE_EDITOR  = "webstorm"
 CALCULATOR   = "galculator"
