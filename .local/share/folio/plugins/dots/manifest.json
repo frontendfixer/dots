@@ -1,0 +1,36 @@
+{
+  "folio": 1,
+  "requires": ["python3"],
+  "actions": [
+    {
+      "id": "terminal", "label": "Open Terminal Here", "single": true,
+      "command": ["./dots-files", "terminal"], "detach": true
+    },
+    {
+      "id": "editor", "label": "Open in Default Editor",
+      "types": ["text/plain", "application/json", "inode/directory"],
+      "command": ["./dots-files", "editor"], "detach": true
+    },
+    {
+      "id": "gui", "label": "Open in GUI Editor",
+      "types": ["text/plain", "application/json", "inode/directory"],
+      "command": ["./dots-files", "gui"], "detach": true
+    },
+    {
+      "id": "git", "label": "Git Here", "single": true, "types": ["inode/directory"],
+      "command": ["./dots-files", "git"], "detach": true
+    },
+    {
+      "id": "copy", "label": "Copy As", "command": ["./dots-files", "copy"],
+      "targets": [
+        {"id": "path", "name": "Full Path"},
+        {"id": "name", "name": "Filename"},
+        {"id": "uri", "name": "File URL"}
+      ]
+    },
+    {
+      "id": "checksum", "label": "Copy SHA-256", "single": true, "files": true,
+      "command": ["./dots-files", "checksum"], "busy": "Calculating SHA-256…"
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 from libqtile.config import Screen
 from libqtile import bar
 

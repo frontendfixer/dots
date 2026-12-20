@@ -1,3 +1,7 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 local colors = require("lib.colors")
 
 hl.config({

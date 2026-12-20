@@ -1,3 +1,9 @@
+```text
+█   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+█▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+```
+[Lakshmikanta Patra · frontendfixer/dots](https://github.com/frontendfixer/dots)
+
 #For Linux - on the old machine:
 
 codium --list-extensions > vscode-extensions.list

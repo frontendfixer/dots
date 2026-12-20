@@ -1,4 +1,8 @@
 #! /bin/sh
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 temp=4800
 redshift -m randr -P -O $temp
 notify-send "Redshift" "Temperature color: $temp"

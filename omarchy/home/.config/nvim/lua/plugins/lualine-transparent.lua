@@ -1,3 +1,7 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 -- Let the status line show the terminal background, like the rest of the
 -- editor. Lualine's auto theme paints its middle sections a solid colour, so
 -- they are cleared on each theme it builds, which it does again on every

@@ -1,7 +1,10 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 require("config.boot")
 require("config.keybinds")
 require("config.startup_apps")
-require("config.envariables")
 require("config.monitors")
 require("config.defaults")
 require("config.window_rules")

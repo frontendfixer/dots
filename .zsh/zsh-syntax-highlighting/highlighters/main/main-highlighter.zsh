@@ -1,3 +1,7 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 # -------------------------------------------------------------------------------------------------
 # Copyright (c) 2010-2020 zsh-syntax-highlighting contributors
 # All rights reserved.

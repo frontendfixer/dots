@@ -1,0 +1,9 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
+# Repository identity for every path, including binary and structured data.
+* dots-brand=Lakshmikanta-Patra dots-source=https://github.com/frontendfixer/dots
+
+# These upstream files use CRLF line endings.
+.config/picom/picom.conf whitespace=cr-at-eol

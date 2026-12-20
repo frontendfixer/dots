@@ -1,2 +1,37 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 .config/qtile/widget.py
 .idea
+
+# Local state and credentials
+.aws/
+.codex/
+.agents/
+.ssh/
+.gnupg/
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+*.keystore
+*.jks
+credentials.json
+secrets.*
+*history
+.zcompdump*
+.config/rofi/.current_wallpaper
+.cache/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+*.bak
+*.bak.*
+*.swp
+*~
+backups/
+.DS_Store

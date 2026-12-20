@@ -1,3 +1,7 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 from libqtile import hook
 
 
@@ -7,7 +11,7 @@ def assign_app_group(client):
     #########################################################
     ################ assign apps to groups ##################
     #########################################################
-    d["1"] = ["kitty", "Alacritty"]
+    d["1"] = ["kitty"]
     d["2"] = ["thunar", "Thunar"]  # File Manager
     d["3"] = [
         "firefox",

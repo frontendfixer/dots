@@ -1,3 +1,7 @@
+/* █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█ */
+/* █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█ */
+/* Lakshmikanta Patra · https://github.com/frontendfixer/dots */
+
 /* Shorthand aliases for adi1090x-style themes */
 @import "../colors-rofi.rasi"
 

@@ -1,3 +1,7 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 -- Copies reach the local Wayland clipboard and attached terminals. Reads use
 -- Wayland or tmux's buffer, falling back to this Neovim's last copy. Never query
 -- the terminal with OSC 52: support for writes does not imply permission to read,

@@ -1,3 +1,7 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 -- Keep only your personal keybinding overrides here. Add new bindings or
 -- unbind defaults before replacing them.
 
@@ -13,13 +17,13 @@
 --   omarchy_preinstalled_bindings = false
 
 -- Add a new binding.
--- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
+-- o.bind("SUPER + SHIFT + R", "SSH", "kitty -e ssh your-server")
 
 -- Close active window
 o.bind("SUPER + Q", "Close window", hl.dsp.window.close())
 
 -- File manager (omarchy default)
-o.bind("SUPER + E", "File manager", { omarchy = "nautilus" })
+o.bind("SUPER + E", "File manager", { omarchy = "files" })
 
 -- Lock screen (omarchy default)
 o.bind("SUPER + SHIFT + L", "Lock system", "omarchy-system-lock")

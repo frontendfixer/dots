@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
+"""Local file actions for Folio, Thunar and libfm."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+def launch(*args):
+    os.execvp(args[0], args)
+
+
+def terminal(directory, *command, hold=False):
+    os.chdir(directory)
+    if shutil.which("omarchy-launch-files") and shutil.which("xdg-terminal-exec"):
+        program = "xdg-terminal-exec"
+    else:
+        program = next((p for p in ("kitty", "foot", "xdg-terminal-exec") if shutil.which(p)), None)
+    if not program:
+        raise ValueError("Install Kitty, Foot or xdg-terminal-exec.")
+    args = [program]
+    if program == "xdg-terminal-exec":
+        args.append(f"--dir={directory}")
+    if hold:
+        args.append("--hold")
+    if command:
+        args.extend(["--" if program == "xdg-terminal-exec" else "-e", *command])
+    launch(*args)
+
+
+def copy_text(text):
+    if os.getenv("FOLIO_PLUGIN_DIR"):
+        print(json.dumps({"copy": text, "notice": "Copied to clipboard"}))
+        return
+    if os.getenv("WAYLAND_DISPLAY") and shutil.which("wl-copy"):
+        command = ["wl-copy"]
+    else:
+        command = ["xsel", "--clipboard", "--input"]
+    subprocess.run(command, input=text.encode(), check=True)
+
+
+def main(action=None, *names):
+    if not names:
+        raise ValueError("Select a local file or folder.")
+    paths = [Path(name).absolute() for name in names]
+    first = paths[0]
+    directory = first if first.is_dir() else first.parent
+    if action == "terminal":
+        terminal(directory)
+    elif action == "editor":
+        if shutil.which("omarchy-launch-editor"):
+            launch("omarchy-launch-editor", *paths)
+        terminal(directory, "nvim", "--", *paths)
+    elif action == "gui":
+        for editor in ("zeditor", "zed", "codium"):
+            if shutil.which(editor):
+                launch(editor, *paths)
+        main("editor", *names)
+    elif action == "git":
+        if shutil.which("lazygit"):
+            terminal(directory, "lazygit")
+        terminal(directory, "git", "status", hold=True)
+    elif action == "copy":
+        mode = os.environ.get("FOLIO_TARGET", "path")
+        formatters = {"path": str, "name": lambda p: p.name, "uri": Path.as_uri}
+        if mode not in formatters:
+            raise ValueError("Unknown clipboard format.")
+        copy_text("\n".join(formatters[mode](path) for path in paths))
+    elif action == "checksum":
+        if len(paths) != 1 or not first.is_file():
+            raise ValueError("Select one regular file.")
+        with first.open("rb") as stream:
+            copy_text(hashlib.file_digest(stream, "sha256").hexdigest())
+    else:
+        raise ValueError("Unknown file action.")
+
+
+if __name__ == "__main__":
+    try:
+        main(*sys.argv[1:])
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        if os.getenv("FOLIO_PLUGIN_DIR"):
+            print(json.dumps({"error": str(error)}))
+        elif shutil.which("notify-send"):
+            subprocess.run(["notify-send", "File action failed", str(error)], check=False)
+        sys.exit(str(error))

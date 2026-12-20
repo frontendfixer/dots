@@ -1,3 +1,7 @@
+// █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+// █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+// Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 import QtQuick
 import Quickshell
 import Quickshell.Io

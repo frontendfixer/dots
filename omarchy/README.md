@@ -1,33 +1,33 @@
-# My Omarchy customizations
+# Omarchy desktop
 
-Captured from Omarchy 4.6.1-1. The files under `home/` are the local
-customizations identified on this machine. They include Hyprland bindings,
-gestures and monitor settings, the custom clock and theme scheduler, the bar
-and dock layout, terminal and shell edits, Neovim overrides, Zed settings,
-and the Notes and WhatsApp launchers.
+```text
+█   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+█▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+```
+[Lakshmikanta Patra · frontendfixer/dots](https://github.com/frontendfixer/dots)
 
-Before formatting, save this repo and your personal files, unpushed projects,
-credentials, browser or app data, and any local database exports to a separate
-private backup. The Bash snapshot omits the live Stitch API key.
 
-## Restore
-
-From the repo root on a fresh Omarchy desktop, run the preview first.
+Captured on Omarchy 4.6.1-1. Start with the [main guide](../README.md).
+Run these commands from the repository root on an existing Omarchy desktop.
 
 ```bash
-./omarchy/restore.sh
+./backup.sh --omarchy
+./omarchy/restore.sh --shell-only
 ./omarchy/restore.sh --apply
 ```
 
-The script saves replaced files under the printed backup directory. Log out
-and back in, then check `hyprctl configerrors` and the bar layout. Review
-`home/.config/hypr/monitors.lua` for other hardware and
-`home/.config/environment.d/android-sdk.conf` if the username or SDK location
-changed.
+The second command previews the shell. The third restores **all** managed
+Omarchy files. Add `--shell-only` to the third command for just the shell.
+Use `./install.sh --omarchy --apply` when you also need packages.
 
-The saved shell layout references the third-party Netspeed, Notification Center,
-Lock Explorer and Cursor Accent plugins. Install the ones you want through
-Omarchy's Shell Plugins menu, or remove their entries from `shell.json`.
-Install `omazed` if using the Zed theme hook. The interactive Bash setup
-switches to Zsh when available. The Zsh keybindings load if you copy the
-repo's existing `.zsh/zsh-keybinding` to your home directory.
+The shell and Starship files live at the repository root and under
+`.config/starship.toml`. The overrides in `home/` include the three-finger
+gesture, shortcuts, monitor scaling, bar, dock, clock and theme scheduler,
+Neovim overrides, Zed settings, and Notes and WhatsApp launchers.
+
+Review [monitor settings](home/.config/hypr/monitors.lua) for your hardware.
+The Android environment uses `${HOME}/Android/Sdk`. Adjust it for a custom SDK.
+The Zed theme hook uses omazed. Install Netspeed, Notification Center,
+Lock Explorer and Cursor Accent through the Shell Plugins menu if you use
+those widgets. Log out and back in, then check `hyprctl configerrors`,
+the bar and your monitor layout.
