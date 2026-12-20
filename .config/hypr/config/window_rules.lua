@@ -1,3 +1,7 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 -- Window and layer rules
 
 local function wr(rule)
@@ -16,7 +20,7 @@ wr({ match = { title = "^(Keybindings)$" }, center = true })
 wr({ match = { fullscreen = true }, idle_inhibit = "fullscreen" })
 
 -- Workspace assignment
-wr({ match = { class = "^(kitty|Alacritty)$" }, workspace = "1" })
+wr({ match = { class = "^kitty$" }, workspace = "1" })
 wr({ match = { class = "^([Tt]hunar)$" }, workspace = "2" })
 wr({
   match = { class = "^(firefox|Firefox|org.mozilla.firefox|Navigator|[Hh]elium|helium-browser)$" },
@@ -72,16 +76,14 @@ wr({ match = { class = "^([Aa]udacious)$" }, float = true })
 wr({ match = { class = "^(Lxappearance)$" }, float = true })
 wr({ match = { class = "^(GParted)$" }, float = true })
 wr({ match = { class = "^(Synaptic)$" }, float = true })
-wr({ match = { class = "^(Xfce4-power-manager-settings)$" }, float = true })
 wr({ match = { class = "^(polkit-gnome-authentication-agent-1)$" }, float = true })
-wr({ match = { class = "^(Xfce4-appfinder)$" }, float = true })
 wr({ match = { class = "^(Nitrogen)$" }, float = true })
-wr({ match = { class = "^(gcolor2|gcolor3)$" }, float = true })
+wr({ match = { class = "^gcolor2$" }, float = true })
 wr({ match = { class = "^(TelegramDesktop)$" }, float = true })
 wr({ match = { class = "^(Toolkit)$" }, float = true })
 wr({ match = { class = "^(code-url-handler|VSCodium-url-handler)$" }, float = true })
 wr({ match = { class = "^(Engrampa|Xarchiver)$" }, float = true })
-wr({ match = { class = "^(Galculator|gcolor2|gcolor3|[Yy]ad|[Zz]enity)$" }, center = true })
+wr({ match = { class = "^(gcolor2|[Yy]ad|[Zz]enity)$" }, center = true })
 wr({ match = { class = "^(file-roller|Engrampa|GParted)$" }, center = true })
 wr({
   match = { title = "^(Picture-in-Picture)$" },

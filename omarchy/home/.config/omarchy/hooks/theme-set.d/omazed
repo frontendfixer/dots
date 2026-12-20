@@ -1,2 +1,6 @@
 #!/bin/bash
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 omazed set "$1"

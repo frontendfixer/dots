@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 """Generate WM color files from ~/.config/user-color-palette/colors.py"""
 
 from __future__ import annotations
@@ -63,21 +67,26 @@ ORDER = [
     *[f"color{i}" for i in range(16)],
 ]
 
-HEADER_LUA = (
+def banner(prefix: str, suffix: str = "") -> str:
+    lines = (
+        "█   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█",
+        "█▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█",
+        "Lakshmikanta Patra · https://github.com/frontendfixer/dots",
+    )
+    return "".join(f"{prefix} {line}{suffix}\n" for line in lines) + "\n"
+
+
+HEADER_LUA = banner("--") + (
     "-- Auto-generated from user-color-palette/colors.py — do not edit\n"
     "-- Run: ~/.config/user-color-palette/sync-colors.sh\n"
     "-- Hyprland Lua configs: require(\"lib.colors\")\n\n"
     "return {\n"
 )
-HEADER_CONF = (
+HEADER_CONF = banner("#") + (
     "# Auto-generated from user-color-palette/colors.py — do not edit\n"
     "# Run: ~/.config/user-color-palette/sync-colors.sh\n"
 )
-HEADER_CSS = (
-    "/* Auto-generated from user-color-palette/colors.py — do not edit */\n"
-    "/* Run: ~/.config/user-color-palette/sync-colors.sh */\n"
-)
-HEADER_ROFI = (
+HEADER_CSS = banner("/*", " */") + (
     "/* Auto-generated from user-color-palette/colors.py — do not edit */\n"
     "/* Run: ~/.config/user-color-palette/sync-colors.sh */\n"
 )
@@ -124,7 +133,7 @@ def write_rofi_rasi(path: Path) -> None:
     c = {i: hex_css(MAPPED[f"color{i}"]) for i in range(16)}
 
     lines = [
-        HEADER_ROFI,
+        HEADER_CSS,
         "",
         "* {",
         f"    background: {bg};",
@@ -160,59 +169,6 @@ def write_rofi_rasi(path: Path) -> None:
     path.write_text("\n".join(lines))
 
 
-def write_awesome_lua(path: Path) -> None:
-    header = (
-        "-- Auto-generated from user-color-palette/colors.py — do not edit\n"
-        "-- Run: ~/.config/user-color-palette/sync-colors.sh\n\n"
-    )
-    text = f"""{header}local colors = {{
-\tbg = "{hex_css(colors[0][1])}",
-\tfg = "{hex_css(colors[2][0])}",
-\tdark = "{hex_css(backgroundColor)}",
-\tgray = "{hex_css(colors[1][0])}",
-\tcyan = "{hex_css(colors[4][0])}",
-\tgreen = "{hex_css(colors[5][0])}",
-\torange = "{hex_css(colors[6][0])}",
-\tpink = "{hex_css(colors[7][0])}",
-\tpurple = "{hex_css(colors[8][0])}",
-\tred = "{hex_css(colors[9][0])}",
-\tyellow = "{hex_css(colors[10][0])}",
-}}
-
-colors.primary = colors.cyan
-
-return colors
-"""
-    path.write_text(text)
-
-
-def write_polybar_ini(path: Path) -> None:
-    bg_alt = colors[0][1]
-    text = f"""{HEADER_CONF}
-[colors]
-background = {hex_css(bg_alt)}
-background-trans = {hex_css(bg_alt)}1a
-background-alt = {hex_css(colors[1][0])}
-foreground = {hex_css(colors[2][0])}
-foreground-alt = {hex_css(colors[2][1])}
-primary = {hex_css(colors[3][0])}
-secondary = {hex_css(colors[9][0])}
-alert = {hex_css(colors[9][0])}
-disabled = {hex_css(colors[1][0])}
-dark = {hex_css(backgroundColor)}
-red = {hex_css(colors[9][0])}
-green = {hex_css(colors[5][0])}
-yellow = {hex_css(colors[10][0])}
-blue = {hex_css(colors[3][0])}
-cyan = {hex_css(colors[4][0])}
-tela = {hex_css(colors[6][0])}
-orange = {hex_css(colors[6][0])}
-pink = {hex_css(colors[7][0])}
-purple = {hex_css(colors[8][0])}
-"""
-    path.write_text(text)
-
-
 def main() -> None:
     hypr_lib = CONFIG / "hypr" / "lib"
 
@@ -222,8 +178,6 @@ def main() -> None:
         CONFIG / "waybar" / "colors.css": write_hypr_css,
         CONFIG / "wlogout" / "colors.css": write_hypr_css,
         CONFIG / "rofi" / "colors-rofi.rasi": write_rofi_rasi,
-        CONFIG / "awesome" / "themes" / "colors.lua": write_awesome_lua,
-        CONFIG / "polybar" / "colors.ini": write_polybar_ini,
     }
 
     for path, writer in outputs.items():

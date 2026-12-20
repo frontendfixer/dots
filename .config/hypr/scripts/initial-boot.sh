@@ -1,4 +1,8 @@
 #!/bin/bash
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 # One-time first-boot setup for Hyprland dotfiles.
 # Safe to delete after the marker file exists.
 

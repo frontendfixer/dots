@@ -1,3 +1,7 @@
+// █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+// █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+// Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 {
   // ── Layout ──────────────────────────────────────────────────
   "layer": "top",
@@ -214,5 +218,4 @@
   // Custom modules:
   // "custom/power": { "format": "⏻", "tooltip": false, "on-click": "~/.config/hypr/scripts/Wlogout.sh" },
   // "custom/airplane": { "format": "✈", "tooltip": false, "on-click": "~/.config/hypr/scripts/AirplaneMode.sh" },
-  // "custom/weather": { "exec": "~/.config/i3blocks/weather/weather_info.sh", "interval": 1800, "tooltip": true },
 }

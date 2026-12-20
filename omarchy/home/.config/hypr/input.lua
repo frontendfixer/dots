@@ -1,3 +1,7 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 -- Keep only your personal input overrides here. Uncommented settings below
 -- replace Omarchy's defaults.
 
@@ -45,7 +49,7 @@
 -- })
 
 -- App-specific touchpad scroll speeds.
--- o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
+-- o.window("(kitty|foot)", { scroll_touchpad = 1.5 })
 
 -- Enable touchpad gestures for changing workspaces.
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/

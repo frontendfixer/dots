@@ -1,3 +1,7 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 from libqtile.config import Click, Drag, Key
 from libqtile.lazy import lazy
 from powermenu import show_power_menu
@@ -14,7 +18,6 @@ def keybinding():
         Key([mod], "c", lazy.spawn(codeEditor)),
         ########## Applications
         Key([mod, "shift"], "b", lazy.spawn(broswer_alt)),
-        Key([mod, "shift"], "c", lazy.spawn("galculator")),
         Key([mod, "shift"], "g", lazy.spawn("flameshot gui")),
         ########### Dmenu and Rofi
         Key(

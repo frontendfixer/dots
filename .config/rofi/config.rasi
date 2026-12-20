@@ -1,3 +1,7 @@
+/* █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█ */
+/* █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█ */
+/* Lakshmikanta Patra · https://github.com/frontendfixer/dots */
+
 /* Main rofi entry — SUPER+D */
 @import "~/.config/rofi/shared-fonts.rasi"
 @import "~/.config/rofi/colors-rofi.rasi"

@@ -1,0 +1,16 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
+[Desktop Entry]
+Type=Action
+Name=Open in Default Editor
+Icon=accessories-text-editor
+Profiles=local;
+
+[X-Action-Profile local]
+TryExec=dots-files
+Schemes=file;
+MimeTypes=inode/directory;text/plain;application/json;
+SelectionCount=>0
+Exec=dots-files editor %F

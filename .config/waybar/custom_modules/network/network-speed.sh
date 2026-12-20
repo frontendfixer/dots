@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 
 state_file="${XDG_RUNTIME_DIR:-/tmp}/waybar-network-speed"
 

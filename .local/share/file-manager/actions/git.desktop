@@ -1,0 +1,16 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
+[Desktop Entry]
+Type=Action
+Name=Git Here
+Icon=folder-git
+Profiles=local;
+
+[X-Action-Profile local]
+TryExec=dots-files
+Schemes=file;
+MimeTypes=inode/directory;
+SelectionCount==1
+Exec=dots-files git %f

@@ -1,0 +1,36 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
+# Packages are grouped by component. Omarchy inherits Arch plus its own extras.
+[arch]
+qtile = "qtile python-psutil xorg-server rofi dunst picom pamixer kitty xsel curl feh xscreensaver thunar flameshot pavucontrol blueman redshift yad network-manager-applet"
+shell = "zsh starship zoxide zsh-autosuggestions zsh-syntax-highlighting"
+terminal = "kitty foot ttf-jetbrains-mono-nerd ttf-hack-nerd noto-fonts-emoji"
+editors = "neovim zed git"
+desktop = "hyprland waybar rofi swaync hyprlock hypridle hyprpaper awww thunar kitty uwsm grim slurp jq playerctl dmenu firefox wl-clipboard curl"
+cli = "git eza bat fd ripgrep fzf zoxide lazygit"
+javascript = "nodejs npm fnm pnpm bun"
+mobile = "jdk17-openjdk android-tools unzip"
+
+[omarchy]
+desktop = ""
+editors = "neovim zed omazed git"
+
+[fedora]
+shell = "zsh starship zoxide"
+terminal = "kitty foot google-noto-color-emoji-fonts"
+editors = "neovim git"
+qtile = "python3-psutil rofi dunst picom pamixer kitty xsel curl feh xscreensaver thunar flameshot pavucontrol blueman network-manager-applet"
+cli = "git eza bat fd-find ripgrep fzf zoxide"
+javascript = "nodejs npm"
+mobile = "java-17-openjdk-devel android-tools unzip"
+
+[debian]
+shell = "zsh zoxide"
+terminal = "kitty foot fonts-noto-color-emoji"
+editors = "neovim git"
+qtile = "python3-psutil rofi dunst picom pamixer kitty xsel curl feh xscreensaver thunar flameshot pavucontrol blueman network-manager-gnome"
+cli = "git bat fd-find ripgrep fzf zoxide"
+javascript = "nodejs npm"
+mobile = "openjdk-17-jdk adb fastboot unzip"

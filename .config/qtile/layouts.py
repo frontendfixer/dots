@@ -1,3 +1,7 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 from libqtile import layout, hook
 from libqtile.config import Match
 
@@ -79,15 +83,12 @@ float_rules = [
     Match(wm_class="Lxappearance"),
     Match(wm_class="GParted"),
     Match(wm_class="Synaptic"),
-    Match(wm_class="Xfce4-power-manager-settings"),
     Match(wm_class="xdg-desktop-portal-gtk"),
     Match(wm_class="Xdg-desktop-portal-gtk"),
     Match(wm_class="polkit-gnome-authentication-agent-1"),
-    Match(wm_class="Xfce4-appfinder"),
     Match(title="pinentry"),
     Match(wm_class="ssh-askpass"),
     # --- Utilities (Fedora install / dotfiles) ---
-    Match(wm_class="Galculator"),
     Match(wm_class="Yad"),
     Match(wm_class="zenity"),
     Match(wm_class="Eog"),
@@ -100,7 +101,6 @@ float_rules = [
     Match(wm_class="VirtualBox"),
     Match(wm_class="Nitrogen"),
     Match(wm_class="gcolor2"),
-    Match(wm_class="gcolor3"),
     Match(wm_class="copyq"),
     Match(wm_class="TelegramDesktop"),
     # --- Legacy / shared ---
@@ -186,7 +186,7 @@ def configure_floating_ui(window):
         _center_floating(window, int(sw * 0.5), int(sh * 0.65))
         return
 
-    # Small calculators / pickers
-    if wm_class in ("Galculator", "gcolor2", "gcolor3", "Yad", "zenity"):
+    # Small dialogs and pickers
+    if wm_class in ("gcolor2", "Yad", "zenity"):
         _center_floating(window, min(400, int(sw * 0.35)), min(500, int(sh * 0.5)))
         return

@@ -1,5 +1,12 @@
 # Central color palette
 
+```text
+█   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+█▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+```
+[Lakshmikanta Patra · frontendfixer/dots](https://github.com/frontendfixer/dots)
+
+
 Edit **one file**: `~/.config/user-color-palette/colors.py`
 
 Pick a theme by changing the selector near the bottom:
@@ -14,7 +21,7 @@ Then run:
 ~/.config/user-color-palette/sync-colors.sh
 ```
 
-Reload apps that use the palette (Hyprland reload, restart waybar/wlogout/ags/polybar, reopen rofi, restart Qtile/Awesome).
+Reload apps that use the palette (Hyprland reload, restart Waybar and wlogout, reopen Rofi, restart Qtile).
 
 ## Available themes
 
@@ -39,8 +46,6 @@ Each file is written to the config directory that consumes it:
 | `waybar/colors.css` | `waybar/style.css` |
 | `wlogout/colors.css` | `wlogout/style.css` |
 | `rofi/colors-rofi.rasi` | rofi themes |
-| `awesome/themes/colors.lua` | Awesome WM |
-| `polybar/colors.ini` | Polybar (`include-file` in `config.ini`) |
 
 Qtile imports the same palette via `~/.config/qtile/colors.py` (shim to this file).
 

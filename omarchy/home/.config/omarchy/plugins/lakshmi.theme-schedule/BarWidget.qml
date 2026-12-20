@@ -1,3 +1,7 @@
+// █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+// █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+// Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 import QtQuick
 import QtQuick.Layouts
 import qs.Commons

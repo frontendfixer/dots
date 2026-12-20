@@ -1,4 +1,8 @@
 #!/bin/bash
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 # Key hints — matches config/keybinds_user.lua + config/keybinds.lua
 
 BACKEND=wayland
@@ -39,7 +43,6 @@ GDK_BACKEND=$BACKEND yad --width=$dynamic_width --height=$dynamic_height \
 "SUPER Return" "Terminal" "kitty" \
 "SUPER Ctrl Return" "Dropdown terminal" "pypr toggle term" \
 "SUPER C" "Code editor" "zeditor" \
-"SUPER Shift C" "Calculator" "galculator" \
 "SUPER E" "File manager" "thunar" \
 "SUPER B" "Browser" "helium-browser" \
 "SUPER Shift B" "Alt browser" "firefox" \

@@ -1,9 +1,16 @@
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 [Desktop Entry]
 Type=Action
-Profiles=profile_id
-Name=Open in Terminal
-Icon=terminal
- 
-[X-Action-Profile profile_id]
-MimeTypes=inode/directory
-Exec=kitty %f
+Name=Open Terminal Here
+Icon=utilities-terminal
+Profiles=local;
+
+[X-Action-Profile local]
+TryExec=dots-files
+Schemes=file;
+MimeTypes=inode/directory;
+SelectionCount==1
+Exec=dots-files terminal %f

@@ -1,3 +1,7 @@
+-- █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+-- █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+-- Lakshmikanta Patra · https://github.com/frontendfixer/dots
+
 -- User keybind overrides (loaded after config/keybinds.lua)
 
 local paths = require("lib.paths")
@@ -39,7 +43,6 @@ end
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. CODE_EDITOR))
-hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(
   "pkill rofi || " .. launchPrefix .. "rofi -show drun -modi drun,filebrowser,run,window"

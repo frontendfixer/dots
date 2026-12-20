@@ -1,6 +1,10 @@
 #!/bin/bash
+# █   ▄▀█ █▄▀ █▀ █░█ █▀▄▀█ █ █▄▀ ▄▀█ █▄░█ ▀█▀ ▄▀█
+# █▄▄ █▀█ █░█ ▄█ █▀█ █░▀░█ █ █░█ █▀█ █░▀█ ░█░ █▀█
+# Lakshmikanta Patra · https://github.com/frontendfixer/dots
 
-feh --bg-fill --randomize /usr/share/backgrounds/fantasy/* &
+
+feh --bg-fill --randomize "$HOME/.background/"* &
 picom -b --config ~/.config/picom/picom.conf &
 xscreensaver &
 blueman-applet &
@@ -26,4 +30,4 @@ command -v clipit >/dev/null && clipit &
 dunst &
 # unclutter-xfixes provides `unclutter` (no classic -root flag)
 command -v unclutter >/dev/null && unclutter --timeout 3 --jitter 5 &
-~/.scripts/redshift-on &
+command -v redshift >/dev/null && ~/.scripts/redshift-on &
