@@ -1,0 +1,8 @@
+{
+  "mode": "dark",
+  "lightTheme": "lupine",
+  "darkTheme": "everforest",
+  "lightStart": "07:00",
+  "darkStart": "19:00",
+  "nightLightAuto": true
+}

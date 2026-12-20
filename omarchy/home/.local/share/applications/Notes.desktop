@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Notes
+Comment=Notes
+Exec=omarchy-launch-webapp "https://notes.frontendfixer.dev"
+Terminal=false
+Type=Application
+Icon=notes
+StartupNotify=true
+StartupWMClass=chrome-notes.frontendfixer.dev__-Default

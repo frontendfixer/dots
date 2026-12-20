@@ -1,4 +1,6 @@
 # .config 
+
+For a fresh Omarchy install, see the [Omarchy backup and restore guide](omarchy/README.md).
    
    ## These are my personal config which I use in a daly basis
 

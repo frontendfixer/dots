@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "lakshmi.theme-schedule",
+  "name": "Theme Schedule",
+  "version": "1.1.0",
+  "author": "lakshmi",
+  "description": "Switch between two Omarchy themes on a local-time schedule.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Theme Schedule",
+    "description": "Schedule light and dark themes or switch them manually.",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

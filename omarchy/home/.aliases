@@ -1,0 +1,26 @@
+# Development
+alias c='opencode'
+alias pn='pnpm'
+alias gst='git status'
+
+# Navigation
+alias down='cd "$HOME/Downloads"'
+alias doc='cd "$HOME/Documents"'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# Directory listings
+if command -v eza >/dev/null; then
+  alias ls='eza -alh --group-directories-first'
+  alias la='eza -ah --group-directories-first'
+  alias ll='eza -lh --group-directories-first'
+  alias lt='eza -aTh --group-directories-first'
+fi
+
+# Config shortcuts
+alias nalias='"$VISUAL" "$HOME/.aliases"'
+alias nbash='"$VISUAL" "$HOME/.bashrc"'
+alias nzsh='"$VISUAL" "$HOME/.zshrc"'
+alias nkitty='"$VISUAL" "$HOME/.config/kitty/kitty.conf"'
+alias nstarship='"$VISUAL" "$HOME/.config/starship.toml"'
+alias nnvim='"$VISUAL" "$HOME/.config/nvim/init.lua"'

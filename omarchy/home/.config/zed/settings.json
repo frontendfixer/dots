@@ -1,0 +1,248 @@
+{
+  // ============================================================
+  // Extensions
+  // ============================================================
+  "markdown_preview": {
+    "font_size": 16.0,
+    "limit_content_width": false,
+    "open_markdown_files_in_preview": true,
+    "font_family": "FiraCode Nerd Font Mono",
+    "code_font_family": "FiraCode Nerd Font"
+  },
+  "auto_install_extensions": {
+    "codebook": true,
+    "color-highlight": true,
+    "comment": true,
+    "dockerfile": true,
+    "git-firefly": true,
+    "html": true,
+    "material-icon-theme": true,
+    "oxc": true,
+    "sql": true,
+    "toml": true,
+    "prisma": true,
+    "markdownlint": true,
+  },
+  // ============================================================
+  // APPEARANCE & THEME
+  // ============================================================
+  "cli_default_open_behavior": "new_window",
+  "diff_view_style": "split",
+  "document_folding_ranges": "on",
+  "lsp_results_location": "picker",
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Dracula Grey Dark"
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme"
+  },
+  "ui_font_family": "JetBrainsMono Nerd Font",
+  "ui_font_size": 16.0,
+  "ui_font_weight": 400,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 16.0,
+  "agent_buffer_font_size": 15,
+  "file_finder": {
+    "modal_max_width": "medium"
+  },
+  // ============================================================
+  // KEYMAP & INPUT
+  // ============================================================
+  "base_keymap": "VSCode",
+  "vim_mode": false,
+  "which_key": {
+    "enabled": false
+  },
+  // ============================================================
+  // EDITOR
+  // ============================================================
+  "tab_size": 2,
+  "hard_tabs": false,
+  "soft_wrap": "editor_width",
+  "preferred_line_length": 100,
+  "cursor_blink": true,
+  "relative_line_numbers": "disabled",
+  "show_whitespaces": "selection",
+  "show_wrap_guides": true,
+  "double_click_in_multibuffer": "open",
+  "scrollbar": {
+    "show": "never",
+    "axes": {
+      "horizontal": false
+    }
+  },
+  "scroll_beyond_last_line": "vertical_scroll_margin",
+  // ============================================================
+  // FILES & SAVE
+  // ============================================================
+  "autosave": "off",
+  "format_on_save": "on",
+  "remove_trailing_whitespace_on_save": true,
+  "ensure_final_newline_on_save": true,
+  "restore_on_startup": "last_session",
+  // ============================================================
+  // PROJECT & NAVIGATION
+  // ============================================================
+  "project_panel": {
+    "scrollbar": {
+      "show": "never"
+    },
+    "dock": "left",
+    "default_width": 480,
+    "diagnostic_badges": false,
+    "bold_folder_labels": false,
+    "git_status_indicator": true
+  },
+  "outline_panel": {
+    "default_width": 400.0,
+    "dock": null,
+    "button": true
+  },
+  "minimap": {
+    "show": "always",
+    "max_width_columns": 80
+  },
+  // ============================================================
+  // GIT
+  // ============================================================
+  "git": {
+    "inline_blame": {
+      "enabled": true,
+      "location": "status_bar"
+    }
+  },
+  "git_panel": {
+    "dock": "left",
+    "default_width": 480,
+    "tree_view": true,
+    "file_icons": true,
+    "entry_primary_click_action": "project_diff",
+    "show_count_badge": true
+  },
+  "title_bar": {
+    "show_branch_status_icon": true
+  },
+  // ============================================================
+  // TABS
+  // ============================================================
+  "tabs": {
+    "file_icons": true,
+    "git_status": true,
+    "show_diagnostics": "all"
+  },
+  // ============================================================
+  // DIAGNOSTICS
+  // ============================================================
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": false,
+    "show_parameter_hints": true,
+    "show_value_hints": true,
+    "show_other_hints": true
+  },
+  // ============================================================
+  // TERMINAL
+  // ============================================================
+  "terminal": {
+    "scrollbar": {
+      "show": "never"
+    },
+    "dock": "bottom",
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 14.0,
+    "working_directory": "current_project_directory"
+  },
+  // ============================================================
+  // DEBUGGER
+  // ============================================================
+  "debugger": {
+    "dock": "bottom"
+  },
+  // ============================================================
+  // AI / AGENT
+  // ============================================================
+  "disable_ai": false,
+  "agent": {
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "button": true,
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "agent_servers": {
+    "antigravity-acp": {
+      "type": "registry"
+    },
+    "codex-acp": {
+      "default_config_options": {
+        "mode": "agent-full-access"
+      },
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "collaboration_panel": {
+    "button": false
+  },
+  // ============================================================
+  // LAYOUT
+  // ============================================================
+  "bottom_dock_layout": "contained",
+  // ============================================================
+  // FORMATTER
+  // ============================================================
+  "formatter": "language_server",
+  // ============================================================
+  // LANGUAGE-SPECIFIC SETTINGS
+  // ============================================================
+  "languages": {
+    "JSON": {
+      "format_on_save": "on"
+    }
+  },
+  // ============================================================
+  // TYPESCRIPT / JAVASCRIPT LANGUAGE SERVER
+  // ============================================================
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always"
+          }
+        },
+        "javascript": {
+          "updateImportsOnFileMove": {
+            "enabled": "always"
+          }
+        }
+      },
+      "enable_lsp_tasks": true
+    },
+    "typescript-language-server": {
+      "settings": {
+        "typescript": {
+          "inlayHints": {
+            "includeInlayParameterNameHints": "all",
+            "includeInlayVariableTypeHints": true,
+            "includeInlayPropertyDeclarationTypeHints": true,
+            "includeInlayFunctionLikeReturnTypeHints": true,
+            "includeInlayEnumMemberValueHints": true
+          }
+        }
+      }
+    }
+  }
+}

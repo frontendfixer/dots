@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "lakshmi.clock",
+  "name": "Clock (HH:MM:SS)",
+  "version": "1.0.0",
+  "author": "lakshmi",
+  "description": "Plain bar clock showing the current time in HH:MM:SS, no interactions",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Clock (HH:MM:SS)",
+    "description": "Plain HH:MM:SS clock with no interactions",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}
