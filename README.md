@@ -266,6 +266,20 @@ global resolver over default link DNS. It saves the previous drop-in or an absen
 `resolvectl dns` fails. Check actual connectivity with
 `resolvectl query example.org`. VPNs may supply per-link DNS.
 
+## Nishi theme
+
+[Nishi](themes/omarchy/nishi/README.md) uses your Dracula colors and six
+static wallpapers named by scene. Install and apply it from this repository.
+
+```bash
+mkdir -p "$HOME/.config/omarchy/themes/nishi"
+cp -a themes/omarchy/nishi/colors.toml themes/omarchy/nishi/backgrounds "$HOME/.config/omarchy/themes/nishi/"
+omarchy theme set Nishi
+```
+
+Cycle wallpapers with `omarchy theme bg next`. For updates and choosing a
+specific wallpaper, see the [theme instructions](themes/omarchy/nishi/README.md).
+
 ## Maintenance
 
 - [scripts/dots.py](scripts/dots.py) selects tracked files for each profile.
